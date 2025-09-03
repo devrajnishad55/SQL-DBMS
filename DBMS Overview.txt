@@ -1,0 +1,141 @@
+## 1] What is DBMS (Database Management System)?
+
+###  **Simple Definition:**
+
+A **DBMS** is software that helps you **store**, **organize**, and **manage data** in a structured way.
+
+---
+
+###  **Real-Life Example:**
+
+Imagine a **college admission office**.
+
+They need to keep records of all students:
+
+* Name
+* Roll Number
+* Course
+* Marks
+
+**Before Computers (Traditional System):**
+
+* All data is written in notebooks — hard to search, update, or protect.
+
+**With DBMS (Computer System):**
+
+* All data is stored safely in software like **MySQL, Oracle, MS Access**, etc.
+* Easy to find a student, update details, and prevent duplicate data.
+
+---
+
+##  Why Do We Use DBMS?
+
+| Problem in Manual System    | Advantage in DBMS          |
+| --------------------------- | -------------------------- |
+| Duplicate data              | Avoids duplication         |
+| Difficult to search         | Easy & fast search         |
+| No data security            | Access control & security  |
+| Difficult to manage updates | Quick and accurate updates |
+
+---
+
+##  2] Keys in DBMS (With Simple Examples)
+
+**Keys** are used to **uniquely identify** records in a database table.
+
+---
+
+###  **1. Primary Key**
+
+* A column that **uniquely identifies** each row.
+* Cannot have **duplicates** or **empty (NULL)** values.
+
+**Example:**
+
+| Roll No (Primary Key) | Name  | Course |
+| --------------------- | ----- | ------ |
+| 101                   | Rahul | BCA    |
+| 102                   | Asha  | BSc    |
+
+Here, **Roll No** is the **Primary Key** because it's different for every student.
+
+---
+
+###  **2. Candidate Key**
+
+* A table can have more than one column with **unique values**.
+* These are **Candidate Keys**.
+* One of them becomes the **Primary Key**.
+
+**Example:**
+
+| Roll No | Email                                     | Name  |
+| ------- | ----------------------------------------- | ----- |
+| 101     | [rahul@gmail.com](mailto:rahul@gmail.com) | Rahul |
+
+Both **Roll No** and **Email** are unique → Candidate Keys.
+But we choose only one (e.g., Roll No) as the **Primary Key**.
+
+---
+
+###  **3. Foreign Key**
+
+* A column in one table that refers to the **Primary Key** of another table.
+* Used to **connect two tables**.
+
+ **Example:**
+
+**Student Table**
+
+| StudentID | Name |
+| --------- | ---- |
+| 1         | Neha |
+| 2         | Amit |
+
+**Marks Table**
+
+| MarksID | StudentID (Foreign Key) | Marks |
+| ------- | ----------------------- | ----- |
+| 1       | 1                       | 85    |
+| 2       | 2                       | 90    |
+
+Here, `StudentID` in **Marks Table** refers to `StudentID` in **Student Table** → This is a **Foreign Key**.
+
+---
+
+###  **4. Composite Key**
+
+* A **combination of two or more columns** that together make a row unique.
+
+**Example:**
+
+| StudentID | Subject | Marks |
+| --------- | ------- | ----- |
+| 101       | Math    | 90    |
+| 101       | Science | 88    |
+
+Here, **StudentID + Subject** together are unique → this is a **Composite Key**.
+
+---
+
+##  Summary Table of Keys:
+
+| Key Type      | What it Does                        | Example             |
+| ------------- | ----------------------------------- | ------------------- |
+| Primary Key   | Unique ID for each row              | Roll Number         |
+| Candidate Key | All possible unique keys            | Email, Roll No      |
+| Foreign Key   | Links one table to another          | StudentID in Marks  |
+| Composite Key | Combination of columns as unique ID | StudentID + Subject |
+
+---
+
+## Real Life Analogy (Simple Understanding):
+
+**Aadhaar Number** = **Primary Key**
+
+It is unique for every person.
+
+**Ration Card** = **Foreign Key**
+
+It is linked to your Aadhaar to verify your identity.
+

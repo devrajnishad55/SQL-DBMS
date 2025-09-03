@@ -1,0 +1,265 @@
+## D-Mart Mini Project Overview
+
+| Module    | Description                              |
+| --------- | ---------------------------------------- |
+| Products  | Items sold in the store                  |
+| Customers | Shoppers who buy the items               |
+| Sales     | Records of purchases made                |
+| Employees | Staff working at D-Mart                  |
+| Suppliers | Vendors who provide items to D-Mart      |
+| Inventory | Records of items received from suppliers |
+
+---
+
+##  Step 1: Create Database and Tables
+
+sql
+-- Step 1: Create the database
+CREATE DATABASE DMartDB;
+USE DMartDB;
+
+
+### 1️ Create Products Table
+
+sql
+-- This table stores all items available in the store
+CREATE TABLE Products (
+    ProductID INT PRIMARY KEY,
+    ProductName VARCHAR(100),
+    Category VARCHAR(50),
+    Price DECIMAL(10,2),
+    Stock INT
+);
+
+
+### 2️ Create Customers Table
+
+sql
+-- This table keeps track of customer details
+CREATE TABLE Customers (
+    CustomerID INT PRIMARY KEY,
+    CustomerName VARCHAR(100),
+    Phone VARCHAR(15),
+    Email VARCHAR(100)
+);
+
+
+### 3️ Create Sales Table
+
+sql
+-- This table stores each sale made in the store
+CREATE TABLE Sales (
+    SaleID INT PRIMARY KEY,
+    CustomerID INT,
+    ProductID INT,
+    Quantity INT,
+    SaleDate DATE,
+    FOREIGN KEY (CustomerID) REFERENCES Customers(CustomerID),
+    FOREIGN KEY (ProductID) REFERENCES Products(ProductID)
+);
+
+
+### 4️ Create Employees Table
+
+sql
+-- This table keeps employee info like cashier, manager etc.
+CREATE TABLE Employees (
+    EmployeeID INT PRIMARY KEY,
+    EmployeeName VARCHAR(100),
+    Position VARCHAR(50),
+    Salary DECIMAL(10,2)
+);
+
+
+### 5️ Create Suppliers Table
+
+sql
+-- This table stores supplier details who provide goods
+CREATE TABLE Suppliers (
+    SupplierID INT PRIMARY KEY,
+    SupplierName VARCHAR(100),
+    Contact VARCHAR(15)
+);
+
+
+### 6️ Create Inventory Table
+
+sql
+-- Records every item delivery from a supplier to D-Mart
+CREATE TABLE Inventory (
+    InventoryID INT PRIMARY KEY,
+    ProductID INT,
+    SupplierID INT,
+    QuantitySupplied INT,
+    SupplyDate DATE,
+    FOREIGN KEY (ProductID) REFERENCES Products(ProductID),
+    FOREIGN KEY (SupplierID) REFERENCES Suppliers(SupplierID)
+);
+
+
+---
+
+##  Step 2: Insert Realistic Data
+
+### Products
+
+sql
+INSERT INTO Products VALUES
+(101, 'Rice 5kg', 'Grocery', 250.00, 50),
+(102, 'Toothpaste', 'Personal Care', 60.00, 100),
+(103, 'Shampoo 1L', 'Personal Care', 180.00, 75),
+(104, 'Cooking Oil 1L', 'Grocery', 120.00, 40);
+
+### Customers
+
+sql
+INSERT INTO Customers VALUES
+(1, 'Amit Verma', '9876543210', 'amit@gmail.com'),
+(2, 'Priya Sharma', '8765432109', 'priya@yahoo.com'),
+(3, 'Ravi Mehta', '9988776655', 'ravi@outlook.com');
+
+### Sales
+
+sql
+INSERT INTO Sales VALUES
+(1, 1, 101, 2, '2024-04-25'),
+(2, 2, 102, 3, '2024-04-26'),
+(3, 1, 103, 1, '2024-04-26'),
+(4, 3, 104, 2, '2024-04-27');
+
+### Employees
+
+sql
+INSERT INTO Employees VALUES
+(1, 'Ramesh Kumar', 'Cashier', 18000),
+(2, 'Sonal Patel', 'Manager', 35000),
+(3, 'Arjun Singh', 'Stock Handler', 16000);
+
+### Suppliers
+
+sql
+INSERT INTO Suppliers VALUES
+(1, 'Super Grains Ltd.', '9988776655'),
+(2, 'FreshCare Pvt Ltd', '8899776655'),
+(3, 'OilMart India', '8877665544');
+
+### Inventory
+
+sql
+INSERT INTO Inventory VALUES
+(1, 101, 1, 100, '2024-04-20'),
+(2, 102, 2, 200, '2024-04-21'),
+(3, 104, 3, 150, '2024-04-22');
+
+
+---
+
+##  Step 3: Important Queries with Explanation
+
+###  1. Show all available products
+
+sql
+SELECT * FROM Products WHERE Stock > 0;
+-- Lists items that are in stock
+
+
+###  2. Show all customers and their purchases
+
+sql
+SELECT 
+    C.CustomerName,
+    P.ProductName,
+    S.Quantity,
+    S.SaleDate
+FROM 
+    Sales S
+JOIN Customers C ON S.CustomerID = C.CustomerID
+JOIN Products P ON S.ProductID = P.ProductID;
+-- Joins 3 tables to get meaningful sale info
+
+
+###  3. Calculate total sales revenue
+
+sql
+SELECT 
+    SUM(S.Quantity * P.Price) AS TotalRevenue
+FROM 
+    Sales S
+JOIN Products P ON S.ProductID = P.ProductID;
+
+###  4. Total items sold per product
+
+sql
+SELECT 
+    P.ProductName,
+    SUM(S.Quantity) AS TotalSold
+FROM 
+    Sales S
+JOIN Products P ON S.ProductID = P.ProductID
+GROUP BY P.ProductName;
+
+
+### 5. Find low stock products (stock < 20)
+
+sql
+SELECT * FROM Products WHERE Stock < 20;
+
+
+###  6. Show supply details by supplier
+
+sql
+SELECT 
+    Su.SupplierName,
+    P.ProductName,
+    I.QuantitySupplied,
+    I.SupplyDate
+FROM 
+    Inventory I
+JOIN Suppliers Su ON I.SupplierID = Su.SupplierID
+JOIN Products P ON I.ProductID = P.ProductID;
+
+
+###  7. Find top 2 customers by spending
+
+sql
+SELECT 
+    C.CustomerName,
+    SUM(S.Quantity * P.Price) AS TotalSpent
+FROM 
+    Sales S
+JOIN Customers C ON S.CustomerID = C.CustomerID
+JOIN Products P ON S.ProductID = P.ProductID
+GROUP BY C.CustomerName
+ORDER BY TotalSpent DESC
+LIMIT 2;
+
+
+### 8. Update product stock manually
+sql
+-- If 2 items of ProductID 101 are sold
+UPDATE Products
+SET Stock = Stock - 2
+WHERE ProductID = 101;
+
+
+### 9. List all employees earning over ₹20,000
+
+sql
+SELECT * FROM Employees WHERE Salary > 20000;
+
+
+---
+
+##  Summary Table of Query Types
+
+| Query Type      | SQL Keyword Used             | Real Example  |
+| --------------- | ---------------------------- | ------------- |
+| Filtering       | `WHERE`, `LIKE`, `BETWEEN`   | Low stock     |
+| Joining tables  | `JOIN`                       | Sales info    |
+| Aggregation     | `SUM()`, `AVG()`, `GROUP BY` | Sales total   |
+| Sorting         | `ORDER BY`                   | Top buyers    |
+| Limits          | `LIMIT`                      | Top sellers   |
+| Updating data   | `UPDATE`                     | Reduce stock  |
+| Creating tables | `CREATE TABLE`               | Schema design |
+| Inserting data  | `INSERT INTO`                | Sample data   |
+

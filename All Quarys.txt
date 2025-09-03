@@ -1,0 +1,508 @@
+use demo;
+-- Joins Query   
+create table t1(cid int primary key auto_increment,cname varchar(100));
+   
+select * from t1;
+   
+create table t2(pid int primary key auto_increment,pname varchar(100),price int);
+   
+select * from t2;
+
+select * from t1 inner join t2 on t1.cid=t2.pid;
+
+select * from t1 left join t2 on t1.cid=t2.pid;
+
+select * from t1 right  join t2 on t1.cid=t2.pid;
+
+create table customer(c_id int primary key auto_increment,cname varchar(100));
+
+select * from customer;
+
+create table product(pid int primary key auto_increment,pname varchar(100),price int,c_id int,foreign key (c_id) references customer(c_id));
+
+create table product(pid int primary key auto_increment,pname varchar(100))
+
+select * from product;
+select cname,pname,price from customer inner join product on customer.c_id=product.c_id;
+
+
+
+
+
+### 1. Query to retrieve employees with salaries between $3000 and $7000
+
+use hacker;
+CREATE TABLE employees (
+    employee_id INT PRIMARY KEY,
+    name VARCHAR(50),
+    salary DECIMAL(10, 2),
+    department_id INT,
+    hire_date DATE
+);
+
+desc employees;
+INSERT INTO employees (employee_id, name, salary, department_id, hire_date)
+VALUES 
+(1, 'John Doe', 5000, 10, '2022-01-10'),
+(2, 'Jane Smith', 4000, 20, '2021-12-05'),
+(3, 'Alice Johnson', 8000, 30, '2020-06-15'),
+(4, 'Bob Brown', 2500, 5, '2021-02-20'),
+(5, 'Niranay', 1000000.00, 6, '2024-12-20');
+
+
+SELECT employee_id, name, salary
+FROM employees
+WHERE salary  BETWEEN 3000 and 7000;
+
+
+
+### 2. Find products that cost more than $50 but less than $100
+
+CREATE TABLE product (
+    product_id INT PRIMARY KEY,
+    product_name VARCHAR(50),
+    price DECIMAL(10, 2)
+);
+
+INSERT INTO product (product_id, product_name, price)
+VALUES 
+(1, 'Product A', 75),
+(2, 'Product B', 45),
+(3, 'Product C', 120),
+(4, 'Product D', 90);
+
+SELECT product_name, price
+FROM product
+WHERE price > 50 AND price < 100;
+
+
+
+### 3. Retrieve the list of students who have a grade either 'A' or 'B'
+
+CREATE TABLE students (
+    student_id INT PRIMARY KEY,
+    name VARCHAR(50),
+    grade CHAR(1),
+    age INT,
+    email VARCHAR(100)
+);
+
+INSERT INTO students (student_id, name, grade, age, email)
+VALUES 
+(1, 'Anna', 'A', 20, 'anna@example.com'),
+(2, 'Mark', 'B', 22, 'mark@example.com'),
+(3, 'Lucy', 'C', 23, 'lucy@example.com'),
+(4, 'John', 'A', 19, 'john@example.com');
+
+SELECT student_id, name, grade
+FROM students
+WHERE grade  IN ('A', 'B');
+
+
+
+
+### 4. Find all employees who work in departments 10, 20, or 30 and have a salary greater than 1000000.00
+
+
+SELECT employee_id, name, department_id, salary
+FROM employees
+WHERE department_id  IN (10, 20, 30) AND salary < 5000;
+
+
+
+
+### 5. Find all orders placed in the last 30 days
+
+
+CREATE TABLE orders (
+    order_id INT PRIMARY KEY,
+    customer_id INT,
+    order_date DATE,
+    order_total DECIMAL(10, 2)
+);
+
+INSERT INTO orders (order_id, customer_id, order_date, order_total)
+VALUES 
+(1, 101, '2024-12-01', 500),
+(2, 102, '2024-11-20', 1200),
+(3, 103, '2024-11-15', 700);
+
+
+SELECT order_id, customer_id, order_date
+FROM orders
+WHERE order_date >= CURDATE() - INTERVAL 30 DAY;
+
+
+
+### 6. List all customers whose name starts with 'E' and ends with 'a'
+
+CREATE TABLE customers (
+    customer_id INT PRIMARY KEY,
+    name VARCHAR(50)
+);
+
+INSERT INTO customers (customer_id, name)
+VALUES 
+(1, 'Eva'),
+(2, 'Elena'),
+(3, 'Mark');
+
+SELECT customer_id, name
+FROM customers
+WHERE name LIKE '%a%';
+
+### 7. Retrieve employees not in departments 5, 7, and 9
+
+
+SELECT employee_id, name, department_id
+FROM employees
+WHERE department_id NOT IN (5, 7, 9);
+
+
+---
+
+### 8. *Find students whose age is not between 18 and 25*
+
+*Query*  
+sql
+SELECT student_id, name, age
+FROM students
+WHERE age NOT BETWEEN 18 AND 25;
+
+
+---
+
+### 9. *Retrieve orders with a total amount greater than $1000 or placed before January 1st, 2023*
+
+*Query*  
+sql
+SELECT order_id, customer_id, order_total, order_date
+FROM orders
+WHERE order_total > 1000 OR order_date < '2023-01-01';
+
+
+---
+
+### 10. *Display employees in 'Sales' department or earning more than $8000*
+
+*Query*  
+sql
+SELECT employee_id, name, department_id, salary
+FROM employees
+WHERE department_id = 'Sales' OR salary > 8000;
+
+
+---
+
+### 11. *Retrieve employees who joined in the last 6 months*
+
+*Query*  
+sql
+SELECT *
+FROM employees
+WHERE hire_date >= DATE_SUB(CURDATE(), INTERVAL 6 MONTH);
+
+
+---
+
+### 12. *Find duplicate entries in the "students" table based on "email"*
+
+*Query*  
+sql
+SELECT email, COUNT(*) AS count
+FROM students
+GROUP BY email
+HAVING COUNT(*) > 1;
+
+
+---
+
+### 13. *Delete records of employees not working for more than 2 years*
+
+*Query*  
+sql
+DELETE FROM employees
+WHERE DATEDIFF(CURDATE(), hire_date) > 730;
+
+
+---
+
+### 14. *Update price of products by 10% for sales greater than 100 units*
+
+*Create Supporting Table and Data*  
+sql
+CREATE TABLE sales (
+    sale_id INT PRIMARY KEY,
+    product_id INT,
+    quantity INT
+);
+
+INSERT INTO sales (sale_id, product_id, quantity)
+VALUES 
+(1, 1, 150),
+(2, 2, 80),
+(3, 3, 120);
+
+
+*Query*  
+
+UPDATE products
+SET price = price * 1.10
+WHERE product_id IN (SELECT product_id FROM sales WHERE quantity > 100);
+
+---------------------------------------------------------------------------------------------------------------------------
+
+
+
+
+
+Employee-Manager-Supervisor hierarchy in a retail store like Star Bazaar:
+
+---
+
+### *Schema for Employee Hierarchy*
+
+CREATE TABLE Employees (
+    EmployeeID INT PRIMARY KEY,
+    EmployeeName VARCHAR(100) NOT NULL,
+    Position VARCHAR(50),
+    ManagerID INT,
+    Salary DECIMAL(10,2),
+    Department VARCHAR(50),
+    HireDate DATE,
+    FOREIGN KEY (ManagerID) REFERENCES Employees(EmployeeID)
+);
+
+-- Insert sample data
+INSERT INTO Employees (EmployeeID, EmployeeName, Position, ManagerID, Salary, Department, HireDate) VALUES
+(1, 'Ram Kheloji', 'Store Manager', NULL, 70000, 'Management', '2022-01-10'),
+(2, 'Hari Kheloji', 'Assistant Manager', 1, 50000, 'Management', '2023-02-15'),
+(3, 'Krish Kheloji', 'Supervisor', 2, 40000, 'Sales', '2023-03-20'),
+(4, 'Kamlesh Kheloji', 'Cashier', 3, 30000, 'Sales', '2024-04-10'),
+(5, 'Yogesh Ghole', 'Cashier', 3, 30000, 'Sales', '2024-05-05'),
+(6, 'Kamlesh Ghole', 'Stock Manager', 2, 45000, 'Inventory', '2023-06-15'),
+(7, 'Nandesh Ghole', 'Stock Assistant', 6, 35000, 'Inventory', '2024-07-01');
+
+---
+
+### *1. List all employees with their manager's name*
+
+SELECT 
+    E.EmployeeID, 
+    E.EmployeeName, 
+    E.Position, 
+    M.EmployeeName AS ManagerName
+FROM Employees E
+LEFT JOIN Employees M ON E.ManagerID = M.EmployeeID;
+
+---
+
+### *2. Find all employees under a specific manager (e.g., ManagerID = 2)*
+
+SELECT EmployeeID, EmployeeName, Position 
+FROM Employees 
+WHERE ManagerID = 2;
+
+---
+
+### *3. Count employees under each manager*
+
+SELECT 
+    M.EmployeeName AS ManagerName, 
+    COUNT(E.EmployeeID) AS EmployeeCount
+FROM Employees E
+JOIN Employees M ON E.ManagerID = M.EmployeeID
+GROUP BY M.EmployeeName;
+
+---
+
+### *4. Retrieve employees hired in the last 6 months*
+
+SELECT * 
+FROM Employees 
+WHERE HireDate >= DATE_SUB(CURDATE(), INTERVAL 6 MONTH);
+
+---
+
+### *5. Get the highest-paid employee in each department*
+
+SELECT 
+    Department, 
+    EmployeeName, 
+    Salary 
+FROM Employees 
+WHERE (Department, Salary) IN (
+    SELECT Department, MAX(Salary) 
+    FROM Employees 
+    GROUP BY Department
+);
+
+---
+
+### *6. Calculate the average salary per department*
+
+SELECT 
+    Department, 
+    AVG(Salary) AS AvgSalary 
+FROM Employees 
+GROUP BY Department;
+
+---
+
+### *7. Find employees who earn more than their manager*
+
+SELECT 
+    E.EmployeeName AS Employee, 
+    E.Salary AS EmployeeSalary, 
+    M.EmployeeName AS Manager, 
+    M.Salary AS ManagerSalary
+FROM Employees E
+JOIN Employees M ON E.ManagerID = M.EmployeeID
+WHERE E.Salary > M.Salary;
+
+---
+
+### *8. Find employees with the same salary*
+
+SELECT E1.EmployeeName AS Employee1, E2.EmployeeName AS Employee2, E1.Salary
+FROM Employees E1
+JOIN Employees E2 ON E1.Salary = E2.Salary AND E1.EmployeeID <> E2.EmployeeID;
+
+---
+
+### *9. List supervisors who manage at least 2 employees*
+
+SELECT 
+    E.ManagerID, 
+    M.EmployeeName AS Supervisor, 
+    COUNT(E.EmployeeID) AS EmployeeCount
+FROM Employees E
+JOIN Employees M ON E.ManagerID = M.EmployeeID
+GROUP BY E.ManagerID
+HAVING COUNT(E.EmployeeID) >= 2;
+
+---
+
+### *10. Find employees who don’t have a manager (Top-level managers)*
+
+SELECT EmployeeID, EmployeeName, Position 
+FROM Employees 
+WHERE ManagerID IS NULL;
+
+---------------------------------------------------------------------------------------------------------------------------
+
+use it;
+
+Create database it;
+
+
+drop database it;
+
+drop table employee;
+
+
+create database masstech;
+use it;
+show databases;
+
+create table Students(id int primary key auto_increment,student_name varchar(100),student_course varchar(100),student_fees decimal(10,2));
+
+show tables;
+
+desc Students;
+
+insert into Students values(1,'Raj','Full Stack Java',750000.99),
+(2,'Riddhi','Prodegree',60000.13),
+(3,'Shashank','Full Stack Java',750000.99),
+(4,'Ganesh','Full Stack Java',750000.99),
+(5,'Nirnay','SQL/MIS',40000.99);
+
+select * from Students;
+
+update Students set student_name='Pawan',student_fees=7799444.77  where id=10;
+
+delete from students where id=9;
+
+ delete from students where id between 1 and 5;
+
+truncate Students;
+-- -- update Student set student_name='xyz',student_fees='456.33' where id=25;
+
+alter table Students add email varchar(100);
+
+
+alter table Students drop email;
+
+alter table Students change studentname Student_name varchar(100);
+
+alter table emp rename Students;
+
+select * from Students where id=2;
+
+
+select * from Students limit 10;
+
+
+
+create TABLE Customers (
+    CustomerID INT PRIMARY KEY AUTO_INCREMENT,
+    Name VARCHAR(100) NOT NULL,
+    Email VARCHAR(100) UNIQUE NOT NULL,
+    Country VARCHAR(50) NOT NULL
+);
+
+
+INSERT INTO Customers (Name, Email, Country) VALUES 
+('John Doe', 'john@example.com', 'USA'),
+('Alice Smith', 'alice@example.com', 'UK'),
+('Bob Johnson', 'bob@example.com', 'Canada'),
+('Emily Davis', 'emily@example.com', 'Australia'),
+('Michael Brown', 'michael@example.com', 'India'),
+('Sophia Wilson', 'sophia@example.com', 'Germany'),
+('David Martinez', 'david@example.com', 'Spain'),
+('Olivia Taylor', 'olivia@example.com', 'France'),
+('William Anderson', 'william@example.com', 'Italy'),
+('Emma Thomas', 'emma@example.com', 'Brazil');
+
+SELECT * FROM Customers WHERE name LIKE 'Alice Smith';
+
+SELECT * FROM Customers;
+
+CREATE TABLE Orders (
+    OrderID INT PRIMARY KEY AUTO_INCREMENT,
+    CustomerID INT,
+    OrderDate DATETIME DEFAULT CURRENT_TIMESTAMP,
+    TotalAmount DECIMAL(10,2),
+    FOREIGN KEY (CustomerID) REFERENCES Customers(CustomerID)
+);
+
+CREATE TABLE Products (
+    ProductID INT PRIMARY KEY AUTO_INCREMENT,
+    ProductName VARCHAR(255) NOT NULL,
+    Price DECIMAL(10,2) NOT NULL
+);
+
+
+INSERT INTO Orders (CustomerID, OrderDate, TotalAmount) VALUES 
+(1, '2024-01-10 10:00:00', 1599.98),
+(2, '2024-01-12 14:30:00', 499.99),
+(3, '2024-01-15 18:45:00', 1199.98),
+(4, '2024-01-18 09:15:00', 299.99),
+(5, '2024-01-20 11:50:00', 699.99),
+(6, '2024-01-22 16:25:00', 399.99),
+(7, '2024-01-25 20:10:00', 599.99),
+(8, '2024-01-27 13:40:00', 499.98),
+(9, '2024-01-29 08:30:00', 89.99),
+(10, '2024-01-31 17:05:00', 1049.98);
+
+
+
+create table customer(c_id int primary key auto_increment,cname varchar(100));
+
+select * from customer;
+
+create table product(pid int primary key auto_increment,pname varchar(100),price int,c_id int,foreign key (c_id) references customer(c_id));
+
+select * from product;
+
+select cname,pname,price from customer inner join product on customer.c_id=product.c_id;

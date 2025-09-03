@@ -1,0 +1,189 @@
+
+[5] Aggregate Functions
+[6] Math & String Functions
+[7] Working on Views
+[8] Subqueries
+[9] Joins
+
+
+## [5] Aggregate Functions (With Real-World Examples)
+
+###  What are Aggregate Functions?
+
+Aggregate functions are used to **perform calculations on a group of rows** (like total, average, max, min, etc.).
+
+### Example Use Case:
+
+A college admin wants to calculate:
+
+* Total fees collected
+* Average marks of students
+* Highest salary of faculty
+
+###  Common Aggregate Functions:
+
+| Function  | What It Does           | Example                                  |
+| --------- | ---------------------- | ---------------------------------------- |
+| `SUM()`   | Total of values        | Total Fees paid by all students          |
+| `AVG()`   | Average of values      | Average marks of students                |
+| `MAX()`   | Highest value          | Highest salary in the company            |
+| `MIN()`   | Lowest value           | Minimum attendance of students           |
+| `COUNT()` | Number of rows/records | Total number of students in the database |
+
+###  Example SQL:
+
+SELECT COUNT(*) FROM Students;
+SELECT AVG(Marks) FROM Results;
+SELECT MAX(Salary) FROM Employees;
+
+
+---
+
+## [6] Math & String Functions (Real-Life Friendly)
+
+###  Purpose:
+
+Used to **perform calculations** or **manipulate text** in database records.
+
+---
+
+### Math Functions:
+
+| Function  | Description              | Example Use Case                   |
+| --------- | ------------------------ | ---------------------------------- |
+| `ROUND()` | Round off decimal values | Round off fees to 2 decimal places |
+| `CEIL()`  | Round up to next integer | Round up discount value            |
+| `FLOOR()` | Round down               | Round down tax amount              |
+| `MOD()`   | Remainder of division    | Check even/odd roll numbers        |
+
+Example SQL:
+
+SELECT ROUND(98.765, 2);  -- Output: 98.77
+SELECT MOD(RollNo, 2);    -- Output: 0 or 1
+
+
+---
+
+### String Functions:
+
+| Function      | Description          | Example Use Case                  |
+| ------------- | -------------------- | --------------------------------- |
+| `UPPER()`     | Convert to uppercase | Make all names uppercase          |
+| `LOWER()`     | Convert to lowercase | Format emails                     |
+| `LENGTH()`    | Length of string     | Count characters in name field    |
+| `SUBSTRING()` | Get part of a string | Extract first 3 letters from name |
+| `CONCAT()`    | Join two strings     | Join first name + last name       |
+
+Example SQL:
+
+SELECT UPPER(Name) FROM Students;
+SELECT CONCAT(FirstName, ' ', LastName) FROM Employees;
+
+
+---
+
+## [7] Working on Views
+
+###  What is a View?
+
+A **View** is like a **virtual table** that shows data from one or more real tables.
+It **does not store data**, only displays a saved **query result**.
+
+---
+
+###  Real-Life Example:
+
+You have a Students table, but you want faculty to **see only Name and Marks**, not personal data.
+
+###  Create View:
+
+CREATE VIEW StudentMarks AS
+SELECT Name, Marks FROM Students;
+
+
+SELECT * FROM StudentMarks;
+
+Advantage:
+
+* Hide sensitive data
+* Simplify complex queries
+* Read-only access
+
+---
+
+## [8] Subqueries (Query Inside a Query)
+
+###  What is a Subquery?
+
+A **subquery** is a query **inside another query**.
+Used when you need one result to **filter** another.
+
+---
+
+###  Real-Life Example:
+
+**Question:** Find names of students who got **highest marks**.
+
+SELECT Name FROM Students
+WHERE Marks = (SELECT MAX(Marks) FROM Students);
+
+Subquery:
+
+(SELECT MAX(Marks) FROM Students)
+
+
+gets the top marks.
+Main query then shows student(s) with that mark.
+
+---
+
+## [9] Joins (Combining Tables)
+
+###  What is a Join?
+
+**JOIN** is used to **combine data from two or more tables** based on a related column (usually a key).
+
+---
+
+###  Real-Life Example:
+
+Two tables:
+
+**Students Table**
+
+| RollNo | Name |
+| ------ | ---- |
+| 101    | Asha |
+| 102    | Amit |
+
+**Marks Table**
+
+| RollNo | Subject | Marks |
+| ------ | ------- | ----- |
+| 101    | Math    | 90    |
+| 102    | Math    | 85    |
+
+### JOIN Query:
+
+SELECT Students.Name, Marks.Marks
+FROM Students
+JOIN Marks ON Students.RollNo = Marks.RollNo;
+
+Result:
+
+| Name | Marks |
+| ---- | ----- |
+| Asha | 90    |
+| Amit | 85    |
+
+---
+
+###  Types of Joins:
+
+| Join Type    | Description                                    |
+| ------------ | ---------------------------------------------- |
+| `INNER JOIN` | Only matching data in both tables              |
+| `LEFT JOIN`  | All data from left + matching from right table |
+| `RIGHT JOIN` | All data from right + matching from left table |
+| `FULL JOIN`  | All data from both, even if no match           |
+

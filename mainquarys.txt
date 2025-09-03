@@ -1,0 +1,219 @@
+##  What is SQL?
+
+*SQL* (Structured Query Language) is used to *store, **retrieve, and **manage* data in databases.
+
+---
+
+##  Basic SQL Syntax Format
+
+SELECT column1, column2, ...
+FROM table_name
+WHERE condition;
+
+
+---
+
+##  1. Create Table – *DDL (Data Definition Language)*
+
+*Syntax:*
+
+CREATE TABLE table_name (
+  column1 datatype,
+  column2 datatype,
+  ...
+);
+
+*Example:*
+
+CREATE TABLE students (
+  id INT,
+  name VARCHAR(50),
+  age INT,
+  city VARCHAR(30)
+);
+
+
+---
+
+##  2. Insert Data – *DML (Data Manipulation Language)*
+
+*Syntax:*
+
+INSERT INTO table_name (column1, column2, ...)
+VALUES (value1, value2, ...);
+
+*Example:*
+
+INSERT INTO students (id, name, age, city) VALUES
+(1, 'Rahul', 21, 'Delhi'),
+(2, 'Priya', 22, 'Mumbai'),
+(3, 'Aman', 21, 'Delhi'),
+(4, 'Neha', 23, 'Kolkata');
+
+
+---
+
+##  3. View Data – *DQL (Data Query Language)*
+
+*Syntax:*
+
+SELECT column1, column2
+FROM table_name;
+
+*Example:*
+
+SELECT name, city
+FROM students;
+
+SELECT * → means select *all columns*.
+
+SELECT * FROM students;
+
+
+---
+
+##  4. Use WHERE Clause (Filtering Data)
+
+*Syntax:*
+
+SELECT * FROM table_name
+WHERE condition;
+
+*Example:*
+
+SELECT * FROM students
+WHERE city = 'Delhi';
+
+
+---
+
+##  5. Update Data
+
+*Syntax:*
+
+UPDATE table_name
+SET column1 = value1
+WHERE condition;
+
+*Example:*
+
+UPDATE students
+SET age = 22
+WHERE id = 1;
+
+
+---
+
+##  6. Delete Data
+
+*Syntax:*
+
+DELETE FROM table_name
+WHERE condition;
+
+*Example:*
+
+DELETE FROM students
+WHERE id = 1;
+
+
+---
+
+##  7. Sorting Data (ORDER BY)
+
+*Syntax:*
+
+SELECT * FROM table_name
+ORDER BY column_name ASC|DESC;
+
+*Example:*
+
+SELECT * FROM students
+ORDER BY age DESC;
+
+---
+
+##  8. Limit Rows (Top N Results)
+
+*Syntax:*
+
+SELECT * FROM table_name
+LIMIT number;
+
+*Example:*
+
+SELECT * FROM students
+LIMIT 3;
+
+
+---
+
+##  9. Pattern Match (LIKE)
+
+*Syntax:*
+
+SELECT * FROM table_name
+WHERE column LIKE pattern;
+
+*Example:*
+
+SELECT * FROM students
+WHERE name LIKE 'R%';  -- Starts with R
+
+---
+
+##  10. Grouping Data (GROUP BY and COUNT)
+
+*Syntax:*
+
+SELECT column, COUNT(*)
+FROM table_name
+GROUP BY column;
+
+
+*Example:*
+
+SELECT city, COUNT(*)
+FROM students
+GROUP BY city;
+
+
+
+
+---
+
+##  Summary Table:
+
+| Task          | SQL Command                | Keywords Used      |
+| ------------- | -------------------------- | ------------------ |
+| Create Table  | CREATE TABLE             | DDL                |
+| Add Data      | INSERT INTO              | DML                |
+| Read Data     | SELECT                   | DQL                |
+| Filter Data   | WHERE                    |                    |
+| Sort Data     | ORDER BY                 |                    |
+| Limit Rows    | LIMIT                    |                    |
+| Update Data   | UPDATE ... SET ... WHERE | DML                |
+| Delete Data   | DELETE ... WHERE         | DML                |
+| Group Data    | GROUP BY + COUNT()     | Aggregate Function |
+| Pattern Match | LIKE                     | Wildcard Matching  |
+
+---
+
+##  Bonus Practice
+
+Try writing queries for this sample table:
+
+### Sample Table: students
+
+| id | name  | age | city    |
+| -- | ----- | --- | ------- |
+| 1  | Rahul | 21  | Delhi   |
+| 2  | Priya | 22  | Mumbai  |
+| 3  | Aman  | 21  | Delhi   |
+| 4  | Neha  | 23  | Kolkata |
+
+*Q1:* Show all student names from Delhi.
+*Q2:* Show students older than 21.
+*Q3:* Count students in each city.
+*Q4:* Change "Priya's" city to "Chennai".
+*Q5:* Delete all students from Kolkata.

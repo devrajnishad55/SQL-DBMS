@@ -1,0 +1,168 @@
+**Bank Management System** for Maharashtra Bank **
+
+###  1. **Create Database**
+
+sql
+CREATE DATABASE MaharashtraBank;
+USE MaharashtraBank;
+
+
+---
+
+###  2. **Customers Table**
+
+sql
+CREATE TABLE Customers (
+    CustomerID INT PRIMARY KEY AUTO_INCREMENT,
+    FullName VARCHAR(100) NOT NULL,
+    Mobile VARCHAR(15) UNIQUE,
+    Email VARCHAR(100) UNIQUE
+);
+
+
+---
+
+### 3. **Branches Table**
+
+sql
+CREATE TABLE Branches (
+    BranchID INT PRIMARY KEY AUTO_INCREMENT,
+    BranchName VARCHAR(100),
+    City VARCHAR(100)
+);
+
+
+---
+
+###  4. **Accounts Table**
+
+sql
+CREATE TABLE Accounts (
+    AccountNo INT PRIMARY KEY AUTO_INCREMENT,
+    CustomerID INT,
+    BranchID INT,
+    AccountType VARCHAR(20),
+    Balance DECIMAL(12,2) CHECK (Balance >= 0),
+    FOREIGN KEY (CustomerID) REFERENCES Customers(CustomerID),
+    FOREIGN KEY (BranchID) REFERENCES Branches(BranchID)
+);
+
+
+---
+
+###  5. **Insert Branches (DDL + DML)**
+
+sql
+INSERT INTO Branches (BranchName, City)
+VALUES ('Shivajinagar Branch', 'Pune'),
+       ('Fort Branch', 'Mumbai');
+
+
+---
+
+### 6. **Insert Customers**
+
+sql
+INSERT INTO Customers (FullName, Mobile, Email)
+VALUES ('Amit Kulkarni', '9823011122', 'amit.k@mbank.in'),
+       ('Pooja Patil', '9898989898', 'pooja.p@mbank.in');
+
+
+---
+
+###  7. **Insert Accounts**
+
+sql
+INSERT INTO Accounts (CustomerID, BranchID, AccountType, Balance)
+VALUES 
+(1, 1, 'Savings', 45000),
+(1, 1, 'Current', 100000),
+(2, 2, 'Savings', 20000);
+
+
+---
+
+###  8. **DQL - View All Account Holders**
+
+sql
+SELECT A.AccountNo, C.FullName, B.BranchName, A.AccountType, A.Balance
+FROM Accounts A
+JOIN Customers C ON A.CustomerID = C.CustomerID
+JOIN Branches B ON A.BranchID = B.BranchID;
+
+
+---
+
+###  9. **Aggregate Function**
+
+sql
+SELECT AccountType, COUNT(*) AS TotalAccounts, AVG(Balance) AS AverageBalance
+FROM Accounts
+GROUP BY AccountType;
+
+
+---
+
+### 10. **Subquery - Top Balance Account Holder**
+
+sql
+SELECT FullName 
+FROM Customers 
+WHERE CustomerID = (
+    SELECT CustomerID 
+    FROM Accounts 
+    ORDER BY Balance DESC 
+    LIMIT 1
+);
+
+
+---
+
+### 11. **Math + String Functions**
+
+sql
+-- Interest Calculation (Math)
+SELECT AccountNo, Balance, Balance * 0.04 AS EstimatedInterest 
+FROM Accounts;
+
+-- Uppercase Customer Names (String)
+SELECT UPPER(FullName) AS NameInUpperCase FROM Customers;
+
+
+---
+
+### 12. **Views - Premium Customers**
+
+sql
+CREATE VIEW PremiumCustomers AS
+SELECT C.FullName, A.AccountNo, A.Balance
+FROM Customers C
+JOIN Accounts A ON C.CustomerID = A.CustomerID
+WHERE A.Balance > 50000;
+
+-- Use the View
+SELECT * FROM PremiumCustomers;
+
+---
+
+###  13. **Join Queries**
+
+sql
+-- INNER JOIN
+SELECT C.FullName, A.AccountNo, A.Balance
+FROM Customers C
+INNER JOIN Accounts A ON C.CustomerID = A.CustomerID;
+
+-- LEFT JOIN
+SELECT C.FullName, A.AccountNo
+FROM Customers C
+LEFT JOIN Accounts A ON C.CustomerID = A.CustomerID;
+
+
+---
+
+This system provides:
+
+* Realistic **customer–branch–account** relationships
+* Valid **banking operations** such as balance checks, interest calculation
+* Examples of **views, joins, subqueries, math & string functions**
